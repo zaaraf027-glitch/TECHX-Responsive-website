@@ -1,0 +1,253 @@
+/* TechX Premium CSS */
+body {
+    background-color: #19120e;
+    color: #efdfd9;
+    overflow-x: hidden;
+    scroll-behavior: smooth;
+}
+
+.glass-card {
+    background: rgba(43, 26, 18, 0.8);
+    backdrop-filter: blur(12px);
+    -webkit-backdrop-filter: blur(12px);
+    border: 1px solid rgba(255, 255, 255, 0.1);
+    transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+.glass-card:hover, .glass-card:focus-within {
+    transform: translateY(-8px);
+    border-color: #f2ca50;
+    box-shadow: 0 20px 40px rgba(0, 0, 0, 0.4);
+}
+
+.gold-gradient-text {
+    background: linear-gradient(to right, #F1D27C, #D4AF37);
+    -webkit-background-clip: text;
+    background-clip: text;
+    -webkit-text-fill-color: transparent;
+    color: transparent;
+}
+
+.primary-btn {
+    background: linear-gradient(135deg, #F1D27C 0%, #D4AF37 100%);
+    transition: transform 0.2s ease, box-shadow 0.2s ease, filter 0.2s ease;
+}
+
+.primary-btn:hover, .primary-btn:focus {
+    transform: scale(1.02);
+    box-shadow: 0 0 20px rgba(242, 202, 80, 0.3);
+    outline: none;
+    filter: brightness(1.1);
+}
+
+.secondary-btn {
+    border: 1px solid #D4AF37;
+    color: #D4AF37;
+    transition: all 0.2s ease;
+}
+
+.secondary-btn:hover, .secondary-btn:focus {
+    background: rgba(212, 175, 55, 0.1);
+    outline: none;
+    box-shadow: 0 0 15px rgba(242, 202, 80, 0.15);
+}
+
+.reveal {
+    opacity: 0;
+    transform: translateY(30px);
+    transition: all 0.8s ease-out;
+}
+
+.reveal.active {
+    opacity: 1;
+    transform: translateY(0);
+}
+
+/* Custom Scrollbar */
+::-webkit-scrollbar {
+    width: 8px;
+}
+::-webkit-scrollbar-track {
+    background: #19120e;
+}
+::-webkit-scrollbar-thumb {
+    background: #2B1A12;
+    border-radius: 4px;
+}
+::-webkit-scrollbar-thumb:hover {
+    background: #3c332f;
+}
+
+/* Accessibility focus ring */
+a:focus-visible, button:focus-visible, input:focus-visible, textarea:focus-visible, select:focus-visible {
+    outline: 2px solid #f2ca50;
+    outline-offset: 4px;
+}
+
+/* Modern Form & Floating Labels for Enterprise Look */
+.floating-group {
+    position: relative;
+    width: 100%;
+}
+
+.floating-input {
+    width: 100%;
+    background: rgba(20, 13, 9, 0.6);
+    border: 1px solid rgba(255, 255, 255, 0.1);
+    color: #efdfd9;
+    padding: 26px 16px 10px 52px;
+    border-radius: 16px;
+    transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+    font-size: 16px;
+    font-family: 'Inter', sans-serif;
+}
+
+.floating-input:focus {
+    outline: none;
+    border-color: #f2ca50;
+    box-shadow: 0 0 20px rgba(242, 202, 80, 0.15);
+    background: rgba(20, 13, 9, 0.9);
+}
+
+.floating-label {
+    position: absolute;
+    left: 52px;
+    top: 18px;
+    font-size: 16px;
+    color: rgba(208, 197, 175, 0.8);
+    pointer-events: none;
+    transition: all 0.2s cubic-bezier(0.4, 0, 0.2, 1);
+    transform-origin: left top;
+    font-family: 'Inter', sans-serif;
+}
+
+/* Move label when focused or has content */
+.floating-input:focus ~ .floating-label,
+.floating-input:not(:placeholder-shown) ~ .floating-label {
+    transform: translateY(-10px) scale(0.75);
+    color: #f2ca50;
+    font-weight: 600;
+}
+
+/* Textarea tweaks */
+textarea.floating-input {
+    padding-top: 32px;
+    min-height: 140px;
+}
+textarea.floating-input ~ .floating-label {
+    top: 24px;
+}
+
+.input-icon {
+    position: absolute;
+    left: 16px;
+    top: 20px;
+    color: rgba(208, 197, 175, 0.5);
+    transition: color 0.3s ease;
+}
+textarea.floating-input ~ .input-icon {
+    top: 24px;
+}
+
+.floating-input:focus ~ .input-icon,
+.floating-input:not(:placeholder-shown) ~ .input-icon {
+    color: #f2ca50;
+}
+
+.contact-form-wrapper {
+    position: relative;
+}
+.contact-form-wrapper::before {
+    content: '';
+    position: absolute;
+    top: 0; left: 0; right: 0; bottom: 0;
+    background: radial-gradient(circle at 50% 50%, rgba(242, 202, 80, 0.05) 0%, transparent 60%);
+    pointer-events: none;
+    z-index: 0;
+    border-radius: 32px;
+}
+
+/* Toast Animation */
+@keyframes toastSlideIn {
+    from { transform: translate(-50%, 20px); opacity: 0; }
+    to { transform: translate(-50%, 0); opacity: 1; }
+}
+@keyframes toastSlideOut {
+    from { transform: translate(-50%, 0); opacity: 1; }
+    to { transform: translate(-50%, 20px); opacity: 0; }
+}
+.toast-show { animation: toastSlideIn 0.3s forwards; }
+.toast-hide { animation: toastSlideOut 0.3s forwards; }
+/* Premium Contact Form */
+
+.premium-label{
+    display:block;
+    margin-bottom:10px;
+    color:#d0c5af;
+    font-size:14px;
+    font-weight:600;
+    letter-spacing:1px;
+    text-transform:uppercase;
+}
+
+.premium-input{
+    width:100%;
+    background:rgba(20,13,9,.9);
+    border:1px solid rgba(242,202,80,.15);
+    border-radius:16px;
+    padding:18px 22px;
+    color:#efdfd9;
+    font-size:16px;
+    transition:.3s ease;
+}
+
+.premium-input::placeholder{
+    color:#8f8678;
+}
+
+.premium-input:focus{
+    border-color:#f2ca50;
+    box-shadow:0 0 25px rgba(242,202,80,.15);
+    background:#221a16;
+    outline:none;
+}
+
+textarea.premium-input{
+    min-height:180px;
+}
+
+select.premium-input{
+    cursor:pointer;
+}
+
+/* Better Contact Form Card */
+
+.contact-form-card{
+    background:rgba(43,26,18,.75);
+    backdrop-filter:blur(15px);
+    border:1px solid rgba(242,202,80,.15);
+    box-shadow:0 20px 60px rgba(0,0,0,.35);
+}
+/* Force dark styling on all contact inputs */
+
+input,
+textarea,
+select {
+    background: #140d09 !important;
+    color: #efdfd9 !important;
+    border: 1px solid rgba(242, 202, 80, 0.15) !important;
+    border-radius: 16px !important;
+}
+
+input::placeholder,
+textarea::placeholder {
+    color: #a89d8d !important;
+}
+
+input:focus,
+textarea:focus,
+select:focus {
+    background: #140d09 !important;
+    border-color: #f2ca50 !important;
+    box-shadow: 0 0 20px rgba(242, 202, 80, 0.15) !important;
+}
