@@ -73,7 +73,7 @@ The Home page serves as the landing page of the website and includes:
 
 ---
 
-## 👨💼 About Page
+## 💼 About Page
 
 The About page highlights the company's identity and team.
 
@@ -211,7 +211,7 @@ Open `index.html` directly in your browser.
 
 ---
 
-## 👩💻 Author
+## 💻 Author
 
 **Zaara Firdaus**
 
